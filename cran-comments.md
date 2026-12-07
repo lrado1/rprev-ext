@@ -7,8 +7,10 @@ following the transfer of package maintenance from Stuart Lacy
 Stuart Lacy concluded his maintenance of the package, and Laszlo Rado
 volunteered to take over its continued development and CRAN maintenance.
 Stuart Lacy confirmed by email that he supports continued development of the
-fork and its submission to CRAN under the `rprev` package name. The original
-confirmation can be provided to CRAN on request.
+fork and its submission to CRAN under the `rprev` package name. He sent this
+confirmation from <stuart.lacy@york.ac.uk> directly to
+<CRAN-submissions@r-project.org>, with Laszlo Rado copied, on 2026-12-07 under
+the subject "Transfer of maintainership of rprev package".
 
 The package was archived on CRAN on 2026-03-18 because calls to deprecated
 `dplyr` APIs had not been updated. Version 1.1.0 replaces those calls with
