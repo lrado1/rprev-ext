@@ -38,11 +38,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Laszlo Rado \email{lazlorado@gmail.com}
+\strong{Maintainer}: Laszlo Rado \email{lazlorado@gmail.com} (\href{https://orcid.org/0009-0004-0132-7846}{ORCID})
 
 Authors:
 \itemize{
-  \item Laszlo Rado \email{lazlorado@gmail.com}
+  \item Laszlo Rado \email{lazlorado@gmail.com} (\href{https://orcid.org/0009-0004-0132-7846}{ORCID})
   \item Stuart Lacy \email{stuart.lacy@york.ac.uk}
   \item Simon Crouch \email{simon.crouch@york.ac.uk}
   \item Stephanie Lax \email{stephanie.lax@york.ac.uk}
@@ -50,7 +50,7 @@ Authors:
 
 Other contributors:
 \itemize{
-  \item Tamás Ferenci [thesis advisor]
+  \item Tamás Ferenci \email{ferenci.tamas@nik.uni-obuda.hu} (\href{https://orcid.org/0000-0001-6791-3080}{ORCID}) [thesis advisor]
 }
 
 }

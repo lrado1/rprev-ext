@@ -2,13 +2,15 @@ Package: rprev
 Type: Package
 Title: Estimating Disease Prevalence from Registry Data
 Version: 1.1.0
-Date: 2026-11-01
+Date: 2026-12-07
 Authors@R: c(
-        person("Laszlo", "Rado", email = "lazlorado@gmail.com", role = c("aut", "cre")),
+        person("Laszlo", "Rado", email = "lazlorado@gmail.com", role = c("aut", "cre"),
+               comment = c(ORCID = "0009-0004-0132-7846")),
         person("Stuart", "Lacy", email = "stuart.lacy@york.ac.uk", role = "aut"),
         person("Simon", "Crouch", email = "simon.crouch@york.ac.uk", role = "aut"),
         person("Stephanie", "Lax", email = "stephanie.lax@york.ac.uk", role = "aut"),
-        person("Tamás", "Ferenci", role = "ths")
+        person("Tamás", "Ferenci", email = "ferenci.tamas@nik.uni-obuda.hu",
+               role = "ths", comment = c(ORCID = "0000-0001-6791-3080"))
         )
 Description: Estimates disease prevalence for one or more index dates using
     existing registry data extended with Monte Carlo simulations following the
