@@ -1,3 +1,24 @@
+# rprev 1.1.1
+
+## Compatibility and fixes
+
+  - Plotting the output of `test_homogeneity()` no longer produces deprecation
+    warnings from `ggplot2`: `aes_string()` was replaced with `aes()`, and the
+    `size` aesthetic for lines with `linewidth`.
+  - `survfit()` for `prevalence` objects now matches categorical `newdata`
+    values to the original factor levels by name. Previously levels were
+    relabelled by position, so `sex = "F"` could silently produce predictions
+    for males. `newdata` may now also be a list or contain character columns,
+    and values absent from the original data raise an error.
+
+## Documentation
+
+  - All examples now run during `R CMD check`. Examples with outdated
+    arguments, including those using the pre-1.0 `prevalence()` interface,
+    were updated, and the class returned by `test_homogeneity()` is now
+    documented as `incdiag`.
+  - The diagnostics vignette no longer uses deprecated `ggplot2` features.
+
 # rprev 1.1.0
 
 ## New features

@@ -145,7 +145,6 @@ MIN_INCIDENCE <- 10
 #' @examples
 #' data(prevsim)
 #'
-#' \dontrun{
 #' set.seed(123)
 #'
 #' single_index <- prevalence(
@@ -173,7 +172,6 @@ MIN_INCIDENCE <- 10
 #'
 #' print(multi_index)
 #' summary(multi_index)
-#' }
 #'
 #' @family prevalence functions
 #' @import data.table

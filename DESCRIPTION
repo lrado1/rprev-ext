@@ -1,8 +1,8 @@
 Package: rprev
 Type: Package
 Title: Estimating Disease Prevalence from Registry Data
-Version: 1.1.0
-Date: 2026-12-07
+Version: 1.1.1
+Date: 2026-12-18
 Authors@R: c(
         person("Laszlo", "Rado", email = "lazlorado@gmail.com", role = c("aut", "cre"),
                comment = c(ORCID = "0009-0004-0132-7846")),
@@ -40,4 +40,4 @@ Suggests:
 URL: https://github.com/lrado1/rprev-ext
 BugReports: https://github.com/lrado1/rprev-ext/issues
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

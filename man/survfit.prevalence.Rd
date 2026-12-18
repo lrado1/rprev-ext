@@ -10,7 +10,9 @@
 \item{formula}{A \code{prevalence} object.}
 
 \item{newdata}{A list or dataframe with the covariate values to calculate
-survival probabilities for. Defaults to using the mean values from the the
+survival probabilities for. Categorical covariates can be supplied as
+factors or character vectors; their values are matched by name to the
+levels in the original dataset. Defaults to using the mean values from the
 original dataset that the model was fit to.}
 
 \item{...}{Other arguments to \code{survfit}.}

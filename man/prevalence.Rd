@@ -186,7 +186,6 @@ on providing a custom survival model.
 \examples{
 data(prevsim)
 
-\dontrun{
 set.seed(123)
 
 single_index <- prevalence(
@@ -214,7 +213,6 @@ multi_index <- prevalence(
 
 print(multi_index)
 summary(multi_index)
-}
 
 }
 \references{

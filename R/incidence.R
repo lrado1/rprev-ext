@@ -39,7 +39,7 @@
 #' @param proportion The denominator of the incidence rate.
 #' @param level The desired confidence interval width.
 #' @param precision The number of decimal places required.
-#' @return An S3 object of class \code{incidence} with the following attributes:
+#' @return An S3 object of class \code{incdiag} with the following attributes:
 #'   \item{yearly_incidence}{Vector of absolute incidence values for each included
 #'   year of the registry}
 #'   \item{ordered_diagnoses}{Vector of times (days) between diagnosis date and
@@ -57,9 +57,7 @@
 #' @examples
 #' data(prevsim)
 #'
-#' \dontrun{
 #' test_homogeneity(prevsim$entrydate)
-#' }
 #'
 #' @export
 test_homogeneity <- function(entry, year_start='01-01',
@@ -171,19 +169,17 @@ mean_incidence_rate <- function(raw_inc, population_size=NULL, precision = 2, le
 #' is shown as a solid blue line, with the confidence interval shown in dashed
 #' blue lines. The smooth fitted to the cumulative incidence data is shown in
 #' green.
-#' @param x An \code{incidence} object.
+#' @param x An \code{incdiag} object, as returned by \code{\link{test_homogeneity}}.
 #' @param level The desired confidence interval width.
 #' @param ... Arguments passed to \code{plot}.
 #' @return An object of class \code{ggplot}.
 #' @examples
 #' data(prevsim)
 #'
-#' \dontrun{
 #' inc <- test_homogeneity(prevsim$entrydate, population_size=1e6,
-#'                         start = "2004-01-30", num_reg_years = 9)
+#'                         truncate_end=TRUE)
 #'
 #' plot(inc)
-#' }
 #'
 #' @export
 plot.incdiag <- function(x, level=0.95, ...){
@@ -202,14 +198,16 @@ plot.incdiag <- function(x, level=0.95, ...){
                             lower=day_mean_rate-CI_lim, col='b')
     ci_diff <- 0.5 * (mean_rate$upper - mean_rate$lower)
 
+    # Columns referenced in aes(); bound here to avoid R CMD check notes
+    day <- inc <- rate <- upper <- lower <- col <- NULL
     p <- ggplot2::ggplot() +
-            ggplot2::geom_point(data=inc_rate, ggplot2::aes_string(x='day', y='inc', colour='col')) +
-            ggplot2::geom_line(data=inc_rate, ggplot2::aes_string(x='day', y='inc', colour='col'), size=1) +
-            ggplot2::geom_line(data=smooth_rate, ggplot2::aes_string(x='day', y='rate', colour='col'),  size=1) +
-            ggplot2::geom_hline(data=mean_rate, ggplot2::aes_string(yintercept='mean', colour='col')) +
-            ggplot2::geom_hline(data=mean_rate, ggplot2::aes_string(yintercept='upper', colour='col'),
+            ggplot2::geom_point(data=inc_rate, ggplot2::aes(x=day, y=inc, colour=col)) +
+            ggplot2::geom_line(data=inc_rate, ggplot2::aes(x=day, y=inc, colour=col), linewidth=1) +
+            ggplot2::geom_line(data=smooth_rate, ggplot2::aes(x=day, y=rate, colour=col), linewidth=1) +
+            ggplot2::geom_hline(data=mean_rate, ggplot2::aes(yintercept=mean, colour=col)) +
+            ggplot2::geom_hline(data=mean_rate, ggplot2::aes(yintercept=upper, colour=col),
                                 linetype='dashed') +
-            ggplot2::geom_hline(data=mean_rate, ggplot2::aes_string(yintercept='lower', colour='col'),
+            ggplot2::geom_hline(data=mean_rate, ggplot2::aes(yintercept=lower, colour=col),
                                 linetype='dashed') +
             ggplot2::labs(x='Year', y='Daily incidence rate') +
             ggplot2::theme_bw() +

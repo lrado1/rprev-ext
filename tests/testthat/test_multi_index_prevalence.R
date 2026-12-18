@@ -154,14 +154,15 @@ make_simulated_prevalence <- function(index = c("2010-01-01", "2011-01-01", "201
                                       seed = 2026,
                                       n_boot = 2,
                                       death_column = "eventdate",
-                                      age_dead = 100) {
+                                      age_dead = 100,
+                                      surv_formula = Surv(time, status) ~ age) {
     set.seed(seed)
     suppressMessages(prevalence(
         index = index,
         num_years_to_estimate = years,
         data = prevsim,
         inc_formula = entrydate ~ 1,
-        surv_formula = Surv(time, status) ~ age,
+        surv_formula = surv_formula,
         dist = "weibull",
         death_column = death_column,
         age_dead = age_dead,
@@ -388,4 +389,44 @@ test_that("survfit supports prevalence objects with multiple index dates", {
     expect_equal(ncol(fitted$surv), length(fitted$time))
     expect_equal(length(fitted$fullsurv), length(fitted$time))
     expect_true(all(diff(as.numeric(fitted$fullsurv)) <= 0))
+})
+
+get_sex_prevalence <- function() {
+    if (!exists("sex", envir = multi_index_cache, inherits = FALSE)) {
+        multi_index_cache$sex <- make_simulated_prevalence(
+            surv_formula = Surv(time, status) ~ age + sex
+        )
+    }
+    multi_index_cache$sex
+}
+
+survfit_for_sex <- function(object, sex) {
+    newdata <- data.frame(age = 65, sex = factor(sex, levels = levels(prevsim$sex)))
+    survival::survfit(object, newdata = newdata)
+}
+
+test_that("survfit matches categorical newdata to the original levels by name", {
+    object <- get_sex_prevalence()
+    female <- survfit_for_sex(object, "F")
+    male <- survfit_for_sex(object, "M")
+
+    single_level <- survival::survfit(object, newdata = data.frame(age = 65, sex = factor("F")))
+
+    expect_gt(max(abs(female$fullsurv - male$fullsurv)), 0)
+    expect_equal(single_level, female)
+})
+
+test_that("survfit accepts newdata as a list or with character columns", {
+    object <- get_sex_prevalence()
+    female <- survfit_for_sex(object, "F")
+
+    expect_equal(survival::survfit(object, newdata = list(age = 65, sex = "F")), female)
+    expect_equal(survival::survfit(object, newdata = data.frame(age = 65, sex = "F")), female)
+})
+
+test_that("survfit rejects categorical newdata values absent from the original data", {
+    object <- get_sex_prevalence()
+
+    expect_error(survival::survfit(object, newdata = list(age = 65, sex = "X")),
+                 "Unknown value")
 })

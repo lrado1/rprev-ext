@@ -7,7 +7,7 @@
 \method{plot}{incdiag}(x, level = 0.95, ...)
 }
 \arguments{
-\item{x}{An \code{incidence} object.}
+\item{x}{An \code{incdiag} object, as returned by \code{\link{test_homogeneity}}.}
 
 \item{level}{The desired confidence interval width.}
 
@@ -30,11 +30,9 @@ green.
 \examples{
 data(prevsim)
 
-\dontrun{
 inc <- test_homogeneity(prevsim$entrydate, population_size=1e6,
-                        start = "2004-01-30", num_reg_years = 9)
+                        truncate_end=TRUE)
 
 plot(inc)
-}
 
 }

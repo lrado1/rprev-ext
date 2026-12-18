@@ -39,7 +39,7 @@ then only absolute incidence can be calculated.}
 \item{precision}{The number of decimal places required.}
 }
 \value{
-An S3 object of class \code{incidence} with the following attributes:
+An S3 object of class \code{incdiag} with the following attributes:
   \item{yearly_incidence}{Vector of absolute incidence values for each included
   year of the registry}
   \item{ordered_diagnoses}{Vector of times (days) between diagnosis date and
@@ -87,8 +87,6 @@ for your registry.
 \examples{
 data(prevsim)
 
-\dontrun{
 test_homogeneity(prevsim$entrydate)
-}
 
 }

@@ -19,3 +19,12 @@ test_that("mean_incidence_rate returns no NAs", {
     rawinc <- c(50, 42, 60, 70, 80)
     expect_equal(any(is.na(mean_incidence_rate(rawinc, population_size=35e5))), FALSE)
 })
+
+test_that("plot.incdiag does not use deprecated ggplot2 features", {
+    inc <- test_homogeneity(prevsim$entrydate, population_size=1e6)
+
+    # expect_no_warning() lets deprecation warnings through, so escalate them
+    old <- options(lifecycle_verbosity='error')
+    on.exit(options(old), add=TRUE)
+    expect_no_error(ggplot2::ggplot_build(plot(inc)))
+})

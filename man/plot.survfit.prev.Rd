@@ -25,16 +25,21 @@ as a grey ribbon.
 \examples{
 data(prevsim)
 
-\dontrun{
-prev_obj <- prevalence(Surv(time, status) ~ age(age) + sex(sex) +
-                       entry(entrydate) + event(eventdate),
-                       data=prevsim, num_years_to_estimate = c(5, 10),
-                       population_size=1e6, start = "2005-09-01",
-                       num_reg_years = 8, cure = 5)
+set.seed(123)
 
-survobj <- survfit(prev_obj, newdata=list(age=65, sex=0))
+prev_obj <- prevalence(
+    index = "2012-01-01",
+    num_years_to_estimate = c(5, 10),
+    data = prevsim,
+    inc_formula = entrydate ~ sex,
+    surv_formula = Surv(time, status) ~ age + sex,
+    dist = "weibull",
+    N_boot = 100,
+    population_size = 1e6,
+    death_column = "eventdate")
+
+survobj <- survfit(prev_obj, newdata = list(age = 65, sex = "M"))
 
 plot(survobj)
-}
 
 }

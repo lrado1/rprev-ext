@@ -61,7 +61,7 @@ plot(inc)
 Another useful diagnostic is to look at the age distribution of the incident cases.
 
 ```{r incidenceage, fig.width = 7, fig.height = 4, error = TRUE}
-ggplot(prevsim, aes(age, y=..count..)) +
+ggplot(prevsim, aes(age, y=after_stat(count))) +
     geom_line(stat='density') +
     xlim(0, 100) +
     labs(x='Age (years)', y='Number incident cases') +
@@ -147,7 +147,7 @@ preds_df <- as.data.frame(preds) %>%
 ggplot(preds_df, aes(x=age, y=lp)) +
     geom_ribbon(aes(ymin=lower, ymax=upper),
                      colour='#d2d2d2', alpha=0.30) +
-    geom_line(colour='#0080ff', size=1.2) +
+    geom_line(colour='#0080ff', linewidth=1.2) +
     theme_bw() +
     labs(x='Age', y='Log relative hazard')
 ```

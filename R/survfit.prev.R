@@ -5,7 +5,9 @@
 #'
 #' @param formula A \code{prevalence} object.
 #' @param newdata A list or dataframe with the covariate values to calculate
-#'   survival probabilities for. Defaults to using the mean values from the the
+#'   survival probabilities for. Categorical covariates can be supplied as
+#'   factors or character vectors; their values are matched by name to the
+#'   levels in the original dataset. Defaults to using the mean values from the
 #'   original dataset that the model was fit to.
 #' @param ... Other arguments to \code{survfit}.
 #' @return An S3 object of class \code{survfit.prev} with the following
@@ -21,15 +23,24 @@ survfit.prevalence <- function(formula, newdata=NULL, ...) {
     if (is.null(newdata)) {
         newdata <- formula$means
     } else {
+        newdata <- as.data.frame(newdata, stringsAsFactors=FALSE, check.names=FALSE)
+
         # Check names have same names as those in original data
         if (!all(sort(names(newdata)) == sort(names(formula$means))))
             stop("Error: Please provide a list with the same column names as in the original dataset.")
 
-        # Set levels of newdata to the levels in the original data (which have been previously saved in 'means')
+        # Match categorical values by name to the levels in the original data
+        # (which have been previously saved in 'means')
         orig_levels <- lapply(formula$means, levels)
         cat_vars <- orig_levels[!sapply(orig_levels, is.null)]
         for (var in names(cat_vars)) {
-            levels(newdata[[var]]) <- cat_vars[[var]]
+            values <- as.character(newdata[[var]])
+            unknown <- setdiff(values[!is.na(values)], cat_vars[[var]])
+            if (length(unknown) > 0)
+                stop("Error: Unknown value(s) of '", var, "' in newdata: ",
+                     paste(unknown, collapse=", "), ". Expected one of: ",
+                     paste(cat_vars[[var]], collapse=", "), ".")
+            newdata[[var]] <- factor(values, levels=cat_vars[[var]])
         }
 
     }
@@ -79,19 +90,24 @@ print.survfit.prev <- function(x, ...) {
 #' @examples
 #' data(prevsim)
 #'
-#' \dontrun{
-#' prev_obj <- prevalence(Surv(time, status) ~ age(age) + sex(sex) +
-#'                        entry(entrydate) + event(eventdate),
-#'                        data=prevsim, num_years_to_estimate = c(5, 10),
-#'                        population_size=1e6, start = "2005-09-01",
-#'                        num_reg_years = 8, cure = 5)
+#' set.seed(123)
 #'
-#' survobj <- survfit(prev_obj, newdata=list(age=65, sex=0))
+#' prev_obj <- prevalence(
+#'     index = "2012-01-01",
+#'     num_years_to_estimate = c(5, 10),
+#'     data = prevsim,
+#'     inc_formula = entrydate ~ sex,
+#'     surv_formula = Surv(time, status) ~ age + sex,
+#'     dist = "weibull",
+#'     N_boot = 100,
+#'     population_size = 1e6,
+#'     death_column = "eventdate")
+#'
+#' survobj <- survfit(prev_obj, newdata = list(age = 65, sex = "M"))
 #'
 #' summary(survobj)
 #'
-#' summary(survobj, years=c(1, 3, 5, 7))
-#' }
+#' summary(survobj, years = c(1, 3, 5, 7))
 #'
 #' @export
 summary.survfit.prev <- function(object, years=c(1, 3, 5), ...) {
@@ -130,17 +146,22 @@ summary.survfit.prev <- function(object, years=c(1, 3, 5), ...) {
 #' @examples
 #' data(prevsim)
 #'
-#' \dontrun{
-#' prev_obj <- prevalence(Surv(time, status) ~ age(age) + sex(sex) +
-#'                        entry(entrydate) + event(eventdate),
-#'                        data=prevsim, num_years_to_estimate = c(5, 10),
-#'                        population_size=1e6, start = "2005-09-01",
-#'                        num_reg_years = 8, cure = 5)
+#' set.seed(123)
 #'
-#' survobj <- survfit(prev_obj, newdata=list(age=65, sex=0))
+#' prev_obj <- prevalence(
+#'     index = "2012-01-01",
+#'     num_years_to_estimate = c(5, 10),
+#'     data = prevsim,
+#'     inc_formula = entrydate ~ sex,
+#'     surv_formula = Surv(time, status) ~ age + sex,
+#'     dist = "weibull",
+#'     N_boot = 100,
+#'     population_size = 1e6,
+#'     death_column = "eventdate")
+#'
+#' survobj <- survfit(prev_obj, newdata = list(age = 65, sex = "M"))
 #'
 #' plot(survobj)
-#' }
 #'
 #' @export
 #' @importFrom magrittr "%>%"
